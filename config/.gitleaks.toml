@@ -1,0 +1,6 @@
+[allowlist]
+description = "Allow obvious placeholders used in examples"
+regexes = [
+  '''example\.com''',
+  '''security@example\.com''',
+]

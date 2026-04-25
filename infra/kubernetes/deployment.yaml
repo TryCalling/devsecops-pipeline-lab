@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: devsecops-lab-api
+  namespace: devsecops-lab
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: devsecops-lab-api
+  template:
+    metadata:
+      labels:
+        app: devsecops-lab-api
+    spec:
+      serviceAccountName: devsecops-lab-sa
+      automountServiceAccountToken: false
+      containers:
+        - name: api
+          image: ghcr.io/trycalling/devsecops-pipeline-lab:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          envFrom:
+            - configMapRef:
+                name: devsecops-lab-config
+            - secretRef:
+                name: devsecops-lab-secret
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 250m
+              memory: 256Mi
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 10001
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          readinessProbe:
+            httpGet:
+              path: /api/v1/health/ready
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /api/v1/health/live
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 15
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      securityContext:
+        seccompProfile:
+          type: RuntimeDefault
+      volumes:
+        - name: tmp
+          emptyDir: {}

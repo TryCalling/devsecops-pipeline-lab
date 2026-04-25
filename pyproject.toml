@@ -1,0 +1,88 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "devsecops-pipeline-lab"
+version = "0.1.0"
+description = "Production-style DevSecOps pipeline lab with a secure FastAPI service, CI/CD security gates, SBOM generation, and Kubernetes deployment assets."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+  { name = "Neang Sroytry", email = "sroytryneang1708@gmail.com" }
+]
+keywords = [
+  "devsecops",
+  "devops",
+  "security",
+  "kubernetes",
+  "github-actions",
+  "trivy",
+  "checkov",
+  "gitleaks",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Internet :: WWW/HTTP :: WSGI :: Application",
+  "Topic :: Security",
+  "Topic :: System :: Systems Administration",
+]
+dependencies = [
+  "fastapi>=0.115,<1",
+  "prometheus-fastapi-instrumentator>=7,<8",
+  "pydantic-settings>=2.6,<3",
+  "python-json-logger>=2.0,<4",
+  "uvicorn[standard]>=0.32,<1",
+]
+
+[project.optional-dependencies]
+dev = [
+  "bandit[toml]>=1.7,<2",
+  "httpx>=0.28,<1",
+  "mypy>=1.13,<2",
+  "pip-audit>=2.8,<3",
+  "pytest>=9.0.3,<10",
+  "pytest-cov>=6,<7",
+  "ruff>=0.8,<1",
+]
+
+[project.urls]
+Homepage = "https://github.com/TryCalling/devsecops-pipeline-lab"
+Source = "https://github.com/TryCalling/devsecops-pipeline-lab"
+Issues = "https://github.com/TryCalling/devsecops-pipeline-lab/issues"
+
+[project.scripts]
+devsecops-lab-api = "devsecops_pipeline_lab.api:run"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["devsecops_pipeline_lab*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["devsecops_pipeline_lab"]
+ignore_missing_imports = true
+
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
+skips = ["B101"]

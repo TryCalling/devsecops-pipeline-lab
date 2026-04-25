@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: devsecops-lab-config
+  namespace: devsecops-lab
+data:
+  APP_NAME: DevSecOps Pipeline Lab
+  APP_ENV: kubernetes
+  APP_PORT: "8000"
+  APP_VERSION: "0.1.0"
+  ENABLE_METRICS: "true"
+  ENABLE_DOCS: "false"
+  SERVICE_OWNER: platform-team
+  SECURITY_CONTACT: security@example.com

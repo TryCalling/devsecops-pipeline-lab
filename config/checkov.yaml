@@ -1,0 +1,6 @@
+soft-fail: false
+framework:
+  - kubernetes
+  - dockerfile
+compact: true
+quiet: true

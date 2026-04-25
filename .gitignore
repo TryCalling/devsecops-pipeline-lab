@@ -1,0 +1,21 @@
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+.env
+*.pyc
+*.pyo
+*.pyd
+htmlcov/
+.coverage
+build/
+dist/
+*.egg-info/
+logs/
+*.db
+*.sqlite3
+
+# generated pipeline reports
+generated/reports/*
+!generated/reports/.gitkeep
